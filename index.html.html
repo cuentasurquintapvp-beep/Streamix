@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+<title>Streamix</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at top, #0b1a14, #05070a);
+  color: white;
+  overflow-x: hidden;
+}
+
+/* ANIMATED BACKGROUND */
+body::before {
+  content: "";
+  position: fixed;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, #00ffae22, transparent, #00ffae11);
+  animation: move 10s linear infinite;
+  z-index: -1;
+}
+
+@keyframes move {
+  0% { transform: translate(0,0); }
+  50% { transform: translate(-10%, -10%); }
+  100% { transform: translate(0,0); }
+}
+
+/* NAV */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #00ffae33;
+}
+
+.logo {
+  font-weight: 800;
+  color: #00ffae;
+  text-shadow: 0 0 10px #00ffae;
+  font-size: 1.5em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-menu {
+  display: flex;
+  gap: 40px;
+  align-items: center;
+}
+
+.nav-menu a {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+  position: relative;
+}
+
+.nav-menu a::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #00ffae;
+  transition: 0.3s;
+}
+
+.nav-menu a:hover {
+  color: #00ffae;
+}
+
+.nav-menu a:hover::after {
+  width: 100%;
+}
+
+/* HERO */
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 60px 40px;
+  gap: 60px;
+  animation: fadeInUp 1s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-text h1 {
+  font-size: 3.5em;
+  margin-bottom: 20px;
+  line-height: 1.1;
+}
+
+.hero-text span {
+  color: #00ffae;
+  text-shadow: 0 0 15px #00ffae;
+}
+
+.hero-text p {
+  font-size: 1.1em;
+  color: #ccc;
+  margin-bottom: 30px;
+}
+
+.features {
+  display: flex;
+  gap: 25px;
+  margin: 30px 0;
+  flex-wrap: wrap;
+}
+
+.feature {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95em;
+}
+
+.feature::before {
+  content: "✓";
+  color: #00ffae;
+  font-weight: bold;
+  font-size: 1.2em;
+}
+
+.btn {
+  background: linear-gradient(45deg, #00ffae, #00c78a);
+  padding: 12px 25px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: black;
+  font-weight: bold;
+  display: inline-block;
+  margin-top: 15px;
+  margin-right: 15px;
+  transition: 0.3s;
+  border: 2px solid transparent;
+  cursor: pointer;
+  font-size: 1em;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px #00ffae;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: white;
+  border: 2px solid white;
+}
+
+.btn-secondary:hover {
+  border-color: #00ffae;
+  color: #00ffae;
+}
+
+/* LOGOS */
+.logos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  align-items: center;
+  justify-items: center;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+.logo-item {
+  width: 120px;
+  height: 120px;
+  background: linear-gradient(145deg, #0f1720, #0a0f14);
+  padding: 15px;
+  border-radius: 15px;
+  border: 1px solid #1c2a24;
+  transition: 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-item:nth-child(1) { animation-delay: 0s; }
+.logo-item:nth-child(2) { animation-delay: 0.2s; }
+.logo-item:nth-child(3) { animation-delay: 0.4s; }
+.logo-item:nth-child(4) { animation-delay: 0.6s; }
+.logo-item:nth-child(5) { animation-delay: 0.8s; }
+.logo-item:nth-child(6) { animation-delay: 1s; }
+
+.logo-item img {
+  width: 90%;
+  height: 90%;
+  object-fit: contain;
+  filter: brightness(1.2);
+}
+
+.logo-item:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 20px #00ffae;
+  border-color: #00ffae;
+}
+
+/* HBO MAX CUSTOM LOGO */
+.hbo-logo {
+  font-size: 2em;
+  font-weight: 900;
+  color: white;
+  letter-spacing: -2px;
+  text-shadow: 0 0 10px rgba(0, 255, 174, 0.3);
+}
+
+/* SECTIONS */
+.section {
+  padding: 60px 40px;
+}
+
+.section h2 {
+  font-size: 2.5em;
+  margin-bottom: 40px;
+  color: #00ffae;
+  text-shadow: 0 0 15px #00ffae;
+}
+
+.section h3 {
+  font-size: 1.8em;
+  margin-top: 60px;
+  margin-bottom: 30px;
+  color: #00ffae;
+  text-shadow: 0 0 15px #00ffae;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.card {
+  background: linear-gradient(145deg, #0f1720, #0a0f14);
+  padding: 25px;
+  border-radius: 16px;
+  border: 1px solid #1c2a24;
+  transition: all 0.4s;
+  position: relative;
+  text-align: center;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 0 25px #00ffae33;
+  border-color: #00ffae;
+}
+
+.best-seller {
+  position: absolute;
+  top: -12px;
+  right: 15px;
+  background: linear-gradient(45deg, #00ffae, #00c78a);
+  color: #000;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.75em;
+  font-weight: 800;
+  box-shadow: 0 0 15px #00ffae;
+}
+
+.card img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  margin-bottom: 15px;
+}
+
+.card h3 {
+  font-size: 1.3em;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.card p {
+  color: #aaa;
+  font-size: 0.9em;
+  margin-bottom: 15px;
+}
+
+.price {
+  color: #00ffae;
+  font-size: 1.5em;
+  font-weight: 800;
+  margin-bottom: 15px;
+  text-shadow: 0 0 10px #00ffae;
+}
+
+.buy-btn {
+  background: #00ffae;
+  color: #000;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: 0.3s;
+  width: 100%;
+}
+
+.buy-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px #00ffae;
+}
+
+/* COMBOS */
+.combo-item {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+}
+
+.combo-item img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+}
+
+.combo-label {
+  font-size: 0.85em;
+  color: #00ffae;
+  font-weight: 600;
+  margin-top: 5px;
+}
+
+/* BENEFITS */
+.benefits {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  margin-top: 60px;
+  padding: 40px;
+  background: linear-gradient(145deg, rgba(0, 255, 174, 0.1), transparent);
+  border-radius: 15px;
+  border: 1px solid #1c2a24;
+}
+
+.benefit {
+  display: flex;
+  gap: 15px;
+}
+
+.benefit-icon {
+  font-size: 2.5em;
+  min-width: 50px;
+}
+
+.benefit h4 {
+  font-size: 1.1em;
+  margin-bottom: 5px;
+}
+
+.benefit p {
+  color: #aaa;
+  font-size: 0.95em;
+}
+
+/* MAYOREO */
+.mayoreo-section {
+  background: linear-gradient(145deg, rgba(0, 255, 174, 0.15), transparent);
+  border: 1px solid #1c2a24;
+  border-radius: 15px;
+  padding: 50px 40px;
+  margin-top: 60px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.mayoreo-left h3 {
+  font-size: 1.5em;
+  margin-bottom: 15px;
+  color: #00ffae;
+}
+
+.mayoreo-left p {
+  color: #ccc;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.mayoreo-benefits {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.mayoreo-benefit {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mayoreo-benefit::before {
+  content: "✓";
+  color: #00ffae;
+  font-weight: bold;
+  font-size: 1.2em;
+}
+
+.mayoreo-btn {
+  background: linear-gradient(45deg, #00ffae, #00c78a);
+  color: #000;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 1em;
+  transition: 0.3s;
+  box-shadow: 0 0 15px #00ffae;
+}
+
+.mayoreo-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px #00ffae;
+}
+
+.mayoreo-icon {
+  font-size: 3em;
+  margin-bottom: 15px;
+}
+
+/* PAYMENT METHODS */
+.payment-section {
+  text-align: center;
+}
+
+.payment-section h4 {
+  font-size: 1.1em;
+  margin-bottom: 20px;
+  color: #00ffae;
+}
+
+.payment-methods {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.payment-method {
+  width: auto;
+  padding: 8px 16px;
+  background: white;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: #333;
+  font-size: 0.8em;
+  white-space: nowrap;
+}
+
+/* FOOTER */
+footer {
+  background: linear-gradient(135deg, #0a0e27, #05070a);
+  border-top: 1px solid #1c2a24;
+  padding: 50px 40px;
+  text-align: center;
+  color: #aaa;
+}
+
+footer a {
+  color: #00ffae;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+footer a:hover {
+  text-shadow: 0 0 10px #00ffae;
+}
+
+/* WHATSAPP */
+.whatsapp {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #25D366;
+  padding: 15px;
+  border-radius: 50%;
+  box-shadow: 0 0 15px #25D366;
+  transition: 0.3s;
+  text-decoration: none;
+  font-size: 1.5em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  animation: bounce 2s ease-in-out infinite;
+  z-index: 999;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.whatsapp:hover {
+  transform: scale(1.2);
+  box-shadow: 0 0 25px #25D366;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .hero {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .mayoreo-section {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-menu {
+    gap: 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  nav {
+    padding: 20px;
+  }
+
+  .hero-text h1 {
+    font-size: 2.5em;
+  }
+
+  .nav-menu {
+    display: none;
+  }
+
+  .logos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .section {
+    padding: 40px 20px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">⚡ Streamix</div>
+  <div class="nav-menu">
+    <a href="#catalogo">Catálogo</a>
+    <a href="#mayoreo">Mayoreo</a>
+    <a href="#contacto" onclick="contactoInfo(event)">Contacto</a>
+  </div>
+</nav>
+
+<section class="hero">
+
+<div class="hero-text">
+  <h1>Cuentas premium <br><span>al instante ⚡</span></h1>
+  <p>Entrega inmediata • Garantía incluida</p>
+  
+  <div class="features">
+    <div class="feature">Entrega inmediata</div>
+    <div class="feature">Garantía total</div>
+    <div class="feature">Pagos 100% seguros</div>
+    <div class="feature">Soporte 24/7</div>
+  </div>
+
+  <button class="btn" onclick="scrollToCatalogo()">Ver catálogo</button>
+  <button class="btn btn-secondary" onclick="comprarInfo()">Comprar</button>
+</div>
+
+<div class="logos">
+  <div class="logo-item">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg" alt="Netflix">
+  </div>
+  <div class="logo-item">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/1/19/Spotify_logo_without_text.svg" alt="Spotify">
+  </div>
+  <div class="logo-item">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/3/3e/Disney%2B_logo.svg" alt="Disney+">
+  </div>
+  <div class="logo-item">
+    <div class="hbo-logo">HBO</div>
+  </div>
+  <div class="logo-item">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/f/f1/Prime_Video.png" alt="Prime Video">
+  </div>
+  <div class="logo-item">
+    <img src="https://images.milenio.com/2mRak0BrrWeL0IRVzjbOqiLUKNo=/942x532/uploads/media/2022/07/21/el-servicio-gratuito-llego-a.jpg" alt="ViX">
+  </div>
+</div>
+
+</section>
+
+<section class="section" id="catalogo">
+  <h2>Servicios</h2>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="best-seller">MÁS VENDIDO</div>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg" alt="Netflix">
+      <h3>Netflix</h3>
+      <p>Perfil privado HD/4K</p>
+      <div class="price">$60</div>
+      <button class="buy-btn" onclick="comprarServicio('Netflix')">🛒 Comprar</button>
+    </div>
+
+    <div class="card">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/1/19/Spotify_logo_without_text.svg" alt="Spotify">
+      <h3>Spotify</h3>
+      <p>Acceso premium sin anuncios</p>
+      <div class="price">$35</div>
+      <button class="buy-btn" onclick="comprarServicio('Spotify')">🛒 Comprar</button>
+    </div>
+
+    <div class="card">
+      <div class="best-seller">MÁS VENDIDO</div>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/3/3e/Disney%2B_logo.svg" alt="Disney+">
+      <h3>Disney+</h3>
+      <p>Acceso sin anuncios</p>
+      <div class="price">$50</div>
+      <button class="buy-btn" onclick="comprarServicio('Disney+')">🛒 Comprar</button>
+    </div>
+
+    <div class="card">
+      <div class="hbo-logo" style="font-size: 1.8em;">HBO</div>
+      <h3>HBO Max</h3>
+      <p>Películas y series exclusivas</p>
+      <div class="price">$45</div>
+      <button class="buy-btn" onclick="comprarServicio('HBO Max')">🛒 Comprar</button>
+    </div>
+
+    <div class="card">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/f/f1/Prime_Video.png" alt="Prime Video">
+      <h3>Amazon Prime</h3>
+      <p>Envíos y Prime Video</p>
+      <div class="price">$40</div>
+      <button class="buy-btn" onclick="comprarServicio('Amazon Prime')">🛒 Comprar</button>
+    </div>
+
+    <div class="card">
+      <div class="best-seller">MÁS VENDIDO</div>
+      <img src="https://images.milenio.com/2mRak0BrrWeL0IRVzjbOqiLUKNo=/942x532/uploads/media/2022/07/21/el-servicio-gratuito-llego-a.jpg" alt="ViX">
+      <h3>ViX</h3>
+      <p>Películas y series</p>
+      <div class="price">$30</div>
+      <button class="buy-btn" onclick="comprarServicio('ViX')">🛒 Comprar</button>
+    </div>
+
+  </div>
+
+  <!-- COMBOS -->
+  <h3>Combos</h3>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="combo-item">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg" alt="Netflix">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/1/19/Spotify_logo_without_text.svg" alt="Spotify">
+      </div>
+      <h3>Netflix + Spotify</h3>
+      <p class="combo-label">Entretenimiento completo</p>
+      <div class="price">$85</div>
+      <button class="buy-btn" onclick="comprarServicio('Netflix + Spotify')">🛒 Comprar</button>
+    </div>
+
+    <div class="card">
+      <div class="best-seller">MÁS VENDIDO</div>
+      <div class="combo-item">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/3/3e/Disney%2B_logo.svg" alt="Disney+">
+        <div class="hbo-logo" style="font-size: 1.2em;">HBO</div>
+      </div>
+      <h3>Disney+ + HBO Max</h3>
+      <p class="combo-label">Series y películas</p>
+      <div class="price">$80</div>
+      <button class="buy-btn" onclick="comprarServicio('Disney+ + HBO Max')">🛒 Comprar</button>
+    </div>
+
+    <div class="card">
+      <div class="combo-item">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg" alt="Netflix">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/3/3e/Disney%2B_logo.svg" alt="Disney+">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/1/19/Spotify_logo_without_text.svg" alt="Spotify">
+      </div>
+      <h3>Netflix + Disney+ + Spotify</h3>
+      <p class="combo-label">Paquete premium</p>
+      <div class="price">$120</div>
+      <button class="buy-btn" onclick="comprarServicio('Netflix + Disney+ + Spotify')">🛒 Comprar</button>
+    </div>
+
+    <div class="card">
+      <div class="best-seller">MÁS VENDIDO</div>
+      <div class="combo-item">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg" alt="Netflix">
+        <div class="hbo-logo" style="font-size: 1.2em;">HBO</div>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/f/f1/Prime_Video.png" alt="Prime Video">
+      </div>
+      <h3>Netflix + HBO Max + Prime</h3>
+      <p class="combo-label">Todo en películas</p>
+      <div class="price">$130</div>
+      <button class="buy-btn" onclick="comprarServicio('Netflix + HBO Max + Prime Video')">🛒 Comprar</button>
+    </div>
+
+  </div>
+
+  <!-- BENEFITS -->
+  <div class="benefits">
+    <div class="benefit">
+      <div class="benefit-icon">🚀</div>
+      <div>
+        <h4>Entrega inmediata</h4>
+        <p>Tu cuenta lista al instante</p>
+      </div>
+    </div>
+
+    <div class="benefit">
+      <div class="benefit-icon">🛡️</div>
+      <div>
+        <h4>Garantía total</h4>
+        <p>Reemplazo sin costo</p>
+      </div>
+    </div>
+
+    <div class="benefit">
+      <div class="benefit-icon">🔐</div>
+      <div>
+        <h4>Pagos 100% seguros</h4>
+        <p>Protegido por Mercado Pago</p>
+      </div>
+    </div>
+
+    <div class="benefit">
+      <div class="benefit-icon">🎧</div>
+      <div>
+        <h4>Soporte 24/7</h4>
+        <p>Estamos siempre para ayudarte</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="mayoreo">
+  <h2>Mayoreo</h2>
+
+  <div class="mayoreo-section">
+    <div>
+      <div class="mayoreo-icon">👥</div>
+      <h3>¿Quieres revender y ganar dinero?</h3>
+      <p>Accede a nuestros precios especiales de mayoreo y comienza tu propio negocio. Márgenes de ganancia garantizados.</p>
+      <div class="mayoreo-benefits">
+        <div class="mayoreo-benefit">Precios exclusivos de mayoreo</div>
+        <div class="mayoreo-benefit">Catálogo completo actualizado</div>
+        <div class="mayoreo-benefit">Soporte dedicado para revendedores</div>
+        <div class="mayoreo-benefit">Comisiones y ganancias altas</div>
+      </div>
+      <button class="mayoreo-btn" onclick="contactoMayoreo()">📞 Solicitar información</button>
+    </div>
+
+    <div>
+      <div class="payment-section">
+        <h4>Aceptamos:</h4>
+        <div class="payment-methods">
+          <div class="payment-method">VISA</div>
+          <div class="payment-method">Mastercard</div>
+          <div class="payment-method">OXXO</div>
+          <div class="payment-method">Mercado Pago</div>
+          <div class="payment-method">Depósito SPEI</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2024 Streamix. Todos los derechos reservados.</p>
+  <p>Contáctanos: <a href="https://wa.me/5218661733294">WhatsApp 24/7</a></p>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/5218661733294">💬</a>
+
+<script>
+  // Función para comprar servicio
+  function comprarServicio(servicio) {
+    const mensaje = `Hola 👋 quiero contratar un servicio de Streamix.
+Tipo de servicio: ${servicio}
+Quiero información, precios y disponibilidad.`;
+    
+    const mensajeEncoded = encodeURIComponent(mensaje);
+    window.location.href = `https://wa.me/5218661733294?text=${mensajeEncoded}`;
+  }
+
+  // Función para compra general
+  function comprarInfo() {
+    const mensaje = `Hola 👋 quiero comprar un servicio de Streamix.
+Estoy listo para adquirir una cuenta de streaming.
+Por favor envíenme opciones disponibles, precios y formas de entrega.`;
+    
+    const mensajeEncoded = encodeURIComponent(mensaje);
+    window.location.href = `https://wa.me/5218661733294?text=${mensajeEncoded}`;
+  }
+
+  // Función para contacto
+  function contactoInfo(event) {
+    if (event) event.preventDefault();
+    const mensaje = `Hola 👋 estoy interesado en recibir información sobre Streamix.
+Quiero conocer cómo funciona el servicio, precios disponibles y métodos de compra.
+Gracias.`;
+    
+    const mensajeEncoded = encodeURIComponent(mensaje);
+    window.location.href = `https://wa.me/5218661733294?text=${mensajeEncoded}`;
+  }
+
+  // Función para mayoreo
+  function contactoMayoreo() {
+    const mensaje = `💼 Hola, me interesa el plan de mayoreo de Streamix.
+¿Podrían enviarme lista de precios, descuentos por cantidad y requisitos?`;
+    
+    const mensajeEncoded = encodeURIComponent(mensaje);
+    window.location.href = `https://wa.me/5218661733294?text=${mensajeEncoded}`;
+  }
+
+  // Función para scroll al catálogo
+  function scrollToCatalogo() {
+    document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // Scroll suave para enlaces internos
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
